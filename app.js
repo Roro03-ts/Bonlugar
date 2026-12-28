@@ -1,7 +1,7 @@
 
 /* =====================================
    BONLUGAR
-   Navegación inicial
+   Navegación y bienvenida animada
 ===================================== */
 
 const pantallas = {
@@ -10,7 +10,6 @@ const pantallas = {
   inicio: document.getElementById("pantalla-inicio")
 };
 
-// Cambiar de pantalla
 function mostrarPantalla(nombre) {
   Object.values(pantallas).forEach(pantalla => {
     pantalla.classList.remove("activa");
@@ -19,19 +18,46 @@ function mostrarPantalla(nombre) {
   pantallas[nombre].classList.add("activa");
 }
 
-// Al iniciar la aplicación
+// CARGA INICIAL
 document.addEventListener("DOMContentLoaded", () => {
-
-  // Mostrar el mapa durante 2.5 segundos
   mostrarPantalla("carga");
 
   setTimeout(() => {
     mostrarPantalla("bienvenida");
   }, 2500);
-
 });
 
-// Al tocar la imagen de bienvenida
-document.getElementById("imagen-bienvenida").addEventListener("click", () => {
-  mostrarPantalla("inicio");
+// ANIMACIÓN DE SOMBREROS
+const botonExplorar = document.getElementById("boton-explorar");
+const efectosSombreros = document.getElementById("efectos-sombreros");
+
+botonExplorar.addEventListener("click", () => {
+
+  botonExplorar.disabled = true;
+
+  const sombreros = ["🤠", "🤠", "🤠", "🤠", "🤠", "🤠", "🤠", "🤠"];
+
+  sombreros.forEach((sombrero, indice) => {
+    const elemento = document.createElement("span");
+
+    elemento.textContent = sombrero;
+    elemento.classList.add("sombrero-volador");
+
+    elemento.style.left = "50%";
+    elemento.style.top = "85%";
+    elemento.style.setProperty("--direccion-x",
+      `${Math.cos(indice * Math.PI / 4) * 180}px`
+    );
+    elemento.style.setProperty("--direccion-y",
+      `${Math.sin(indice * Math.PI / 4) * 180 - 100}px`
+    );
+    elemento.style.animationDelay = `${indice * 0.07}s`;
+
+    efectosSombreros.appendChild(elemento);
+  });
+
+  setTimeout(() => {
+    mostrarPantalla("inicio");
+  }, 1600);
+
 });
