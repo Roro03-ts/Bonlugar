@@ -1,26 +1,37 @@
 
-// =====================================
-// BONLUGAR - Aplicación
-// Granada, Meta - Colombia
-// =====================================
+/* =====================================
+   BONLUGAR
+   Navegación inicial
+===================================== */
 
-const Bonlugar = {
-  nombre: "BONLUGAR",
-  ubicacion: "Granada - Meta",
-  eslogan: "Cada rincón tiene una historia que contar.",
-
-  categorias: [
-    "Restaurantes",
-    "Hoteles",
-    "Cafés",
-    "Turismo",
-    "Comercios"
-  ],
-
-  iniciar() {
-    console.log("¡Bienvenido a BONLUGAR!");
-    console.log(this.eslogan);
-  }
+const pantallas = {
+  carga: document.getElementById("pantalla-carga"),
+  bienvenida: document.getElementById("pantalla-bienvenida"),
+  inicio: document.getElementById("pantalla-inicio")
 };
 
-Bonlugar.iniciar();
+// Cambiar de pantalla
+function mostrarPantalla(nombre) {
+  Object.values(pantallas).forEach(pantalla => {
+    pantalla.classList.remove("activa");
+  });
+
+  pantallas[nombre].classList.add("activa");
+}
+
+// Al iniciar la aplicación
+document.addEventListener("DOMContentLoaded", () => {
+
+  // Mostrar el mapa durante 2.5 segundos
+  mostrarPantalla("carga");
+
+  setTimeout(() => {
+    mostrarPantalla("bienvenida");
+  }, 2500);
+
+});
+
+// Botón para comenzar
+document.getElementById("btn-comenzar").addEventListener("click", () => {
+  mostrarPantalla("inicio");
+});
