@@ -1,0 +1,109 @@
+
+/* =================================
+   BONLUGAR - Identidad visual
+   Granada, Meta - Colombia
+================================= */
+
+:root {
+  --verde: #173B2B;
+  --verde-claro: #315C43;
+  --azul-rio: #173D50;
+  --crema: #F5E6C9;
+  --dorado: #D6A653;
+  --terracota: #B95F3D;
+  --cacao: #604331;
+  --blanco: #FFF9EF;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Georgia, 'Times New Roman', serif;
+  background-color: var(--crema);
+  color: var(--verde);
+  min-height: 100vh;
+}
+
+#app {
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+main {
+  width: 100%;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Identidad BONLUGAR */
+
+#inicio {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 30px 20px;
+  background:
+    radial-gradient(
+      circle at 50% 40%,
+      rgba(214,166,83,0.28),
+      transparent 55%
+    ),
+    linear-gradient(
+      145deg,
+      #F5E6C9,
+      #E8C99A
+    );
+}
+
+#inicio h1 {
+  font-size: clamp(3rem, 12vw, 5rem);
+  letter-spacing: 5px;
+  color: var(--verde);
+  margin-bottom: 15px;
+}
+
+#inicio p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--cacao);
+}
+
+#inicio p:last-child {
+  margin-top: 18px;
+  color: var(--terracota);
+  font-weight: bold;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+/* Adaptación a celulares */
+
+@media (max-width: 600px) {
+  #inicio {
+    padding: 24px;
+  }
+
+  #inicio h1 {
+    letter-spacing: 3px;
+  }
+}
