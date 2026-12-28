@@ -72,26 +72,46 @@ body {
    2. PANTALLA DE BIENVENIDA
 ===================================== */
 
-#pantalla-bienvenida {
-  background:
-    linear-gradient(
-      180deg,
-      rgba(23,59,43,0.10),
-      rgba(23,59,43,0.45)
-    ),
-    linear-gradient(
-      145deg,
-      #e9a94e,
-      #b95f3d 48%,
-      #315c43
-    );
 
+/* welcome */
+#pantalla-bienvenida {
+  background: #f5e6c9;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 25px 18px;
+  padding: 15px 12px;
   text-align: center;
-  gap: 18px;
+  gap: 12px;
+}
+
+.emblema {
+  width: min(100%, 650px);
+  height: auto;
+  object-fit: contain;
+  border-radius: 0;
+}
+
+#pantalla-bienvenida h2 {
+  color: var(--verde);
+  font-size: clamp(25px, 7vw, 36px);
+  letter-spacing: 1px;
+}
+
+#btn-comenzar {
+  border: 2px solid var(--dorado);
+  border-radius: 40px;
+  padding: 17px 30px;
+  background: var(--verde);
+  color: var(--crema);
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  box-shadow: 0 5px 15px rgba(0,0,0,.15);
+  transition: transform .2s ease;
+}
+
+#btn-comenzar:active {
+  transform: scale(.96);
 }
 
 .emblema {
