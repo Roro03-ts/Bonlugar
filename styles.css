@@ -208,6 +208,19 @@ body {
   filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.25));
 }
 
+/* SOMBREROS LLANEROS VOLADORES */
+
+.sombrero-volador {
+  position: absolute;
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  animation: vueloSombrero 1.4s ease-out forwards;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.25));
+}
+
 @keyframes vueloSombrero {
   0% {
     opacity: 0;
