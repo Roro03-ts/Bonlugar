@@ -27,7 +27,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }, 2500);
 });
 
-// ANIMACIÓN DE SOMBREROS
+// ANIMACIÓN DE SOMBREROS LLANEROS
 const botonExplorar = document.getElementById("boton-explorar");
 const efectosSombreros = document.getElementById("efectos-sombreros");
 
@@ -35,26 +35,33 @@ botonExplorar.addEventListener("click", () => {
 
   botonExplorar.disabled = true;
 
-  const sombreros = ["🤠", "🤠", "🤠", "🤠", "🤠", "🤠", "🤠", "🤠"];
+  for (let i = 0; i < 8; i++) {
 
-  sombreros.forEach((sombrero, indice) => {
-    const elemento = document.createElement("span");
+    const elemento = document.createElement("img");
 
-    elemento.textContent = sombrero;
+    elemento.src = "assets/sombrero-llanero.png";
+    elemento.alt = "";
     elemento.classList.add("sombrero-volador");
 
     elemento.style.left = "50%";
     elemento.style.top = "85%";
-    elemento.style.setProperty("--direccion-x",
-      `${Math.cos(indice * Math.PI / 4) * 180}px`
+
+    const angulo = (i * Math.PI) / 4;
+
+    elemento.style.setProperty(
+      "--direccion-x",
+      `${Math.cos(angulo) * 220}px`
     );
-    elemento.style.setProperty("--direccion-y",
-      `${Math.sin(indice * Math.PI / 4) * 180 - 100}px`
+
+    elemento.style.setProperty(
+      "--direccion-y",
+      `${Math.sin(angulo) * 180 - 100}px`
     );
-    elemento.style.animationDelay = `${indice * 0.07}s`;
+
+    elemento.style.animationDelay = `${i * 0.07}s`;
 
     efectosSombreros.appendChild(elemento);
-  });
+  }
 
   setTimeout(() => {
     mostrarPantalla("inicio");
