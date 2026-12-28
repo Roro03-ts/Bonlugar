@@ -73,10 +73,11 @@ body {
 /* PANTALLA DE BIENVENIDA */
 
 #pantalla-bienvenida {
-  background: var(--crema);
+  background: var(--verde);
   justify-content: center;
   align-items: center;
   padding: 0;
+  overflow: hidden;
 }
 
 .imagen-bienvenida {
@@ -84,9 +85,24 @@ body {
   width: 100%;
   height: 100vh;
   height: 100dvh;
-  object-fit: contain;
+  object-fit: cover;
   object-position: center;
   cursor: pointer;
+}
+
+/* BRILLO DEL BOTÓN DE BIENVENIDA */
+
+@keyframes brilloBienvenida {
+  0%, 100% {
+    filter: drop-shadow(0 0 3px rgba(255, 213, 120, 0.45));
+  }
+
+  50% {
+    filter:
+      drop-shadow(0 0 7px rgba(255, 213, 120, 0.85))
+      drop-shadow(0 0 15px rgba(255, 190, 75, 0.65))
+      drop-shadow(0 0 25px rgba(255, 190, 75, 0.35));
+  }
 }
 
 /* PANTALLA PRINCIPAL */
