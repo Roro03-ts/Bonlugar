@@ -1,25 +1,23 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#173b2b">
-
-  <title>BONLUGAR | Granada - Meta</title>
   <meta name="description" content="Cada rincón tiene una historia que contar. Descubre Granada, Meta.">
-
+  <title>BONLUGAR | Granada - Meta</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
-
   <div id="app">
 
     <!-- PANTALLA DE CARGA -->
     <section id="pantalla-carga" class="pantalla activa">
       <img
-        src="assets/mapa-granada.webp"
-        alt="Silueta de Granada con el río Ariari"
+        src="assets/mapa-granada.png"
+        alt="Mapa de Granada"
         class="mapa-carga"
       >
       <p>CARGANDO...</p>
@@ -28,16 +26,11 @@
     <!-- PANTALLA DE BIENVENIDA -->
     <section id="pantalla-bienvenida" class="pantalla">
       <img
-        src="assets/emblema-bonlugar.webp"
-        alt="Emblema original de BONLUGAR"
-        class="emblema"
+        src="assets/bienvenida-bonlugar.webp"
+        alt="Bienvenidos a BONLUGAR"
+        class="imagen-bienvenida"
+        id="imagen-bienvenida"
       >
-
-      <h2>Granada - Meta</h2>
-
-      <button id="btn-comenzar">
-        COMENZAR A EXPLORAR
-      </button>
     </section>
 
     <!-- PANTALLA PRINCIPAL -->
@@ -49,6 +42,5 @@
   </div>
 
   <script src="app.js"></script>
-
 </body>
 </html>
