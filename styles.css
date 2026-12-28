@@ -1,18 +1,16 @@
 
-/* =================================
-   BONLUGAR - Identidad visual
-   Granada, Meta - Colombia
-================================= */
+/* =====================================
+   BONLUGAR
+   Granada - Meta, Colombia
+===================================== */
 
 :root {
-  --verde: #173B2B;
-  --verde-claro: #315C43;
-  --azul-rio: #173D50;
-  --crema: #F5E6C9;
-  --dorado: #D6A653;
-  --terracota: #B95F3D;
+  --verde: #173b2b;
+  --verde-claro: #315c43;
+  --crema: #f5e6c9;
+  --dorado: #d6a653;
+  --terracota: #b95f3d;
   --cacao: #604331;
-  --blanco: #FFF9EF;
 }
 
 * {
@@ -21,15 +19,10 @@
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
 body {
-  font-family: Georgia, 'Times New Roman', serif;
-  background-color: var(--crema);
-  color: var(--verde);
   min-height: 100vh;
+  font-family: Georgia, 'Times New Roman', serif;
+  background: var(--verde);
 }
 
 #app {
@@ -38,72 +31,135 @@ body {
   overflow: hidden;
 }
 
-main {
+.pantalla {
+  display: none;
   width: 100%;
-}
-
-button {
-  font-family: inherit;
-  cursor: pointer;
-}
-
-img {
-  max-width: 100%;
-  display: block;
-}
-
-/* Identidad BONLUGAR */
-
-#inicio {
   min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.pantalla.activa {
   display: flex;
+}
+
+/* =====================================
+   1. PANTALLA DE CARGA
+===================================== */
+
+#pantalla-carga {
+  background: #f5e6c9;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  text-align: center;
-  padding: 30px 20px;
+  gap: 22px;
+  padding: 25px;
+}
+
+.mapa-carga {
+  width: min(82vw, 390px);
+  height: auto;
+  object-fit: contain;
+}
+
+#pantalla-carga p {
+  color: var(--verde);
+  font-size: 17px;
+  font-weight: bold;
+  letter-spacing: 5px;
+}
+
+/* =====================================
+   2. PANTALLA DE BIENVENIDA
+===================================== */
+
+#pantalla-bienvenida {
   background:
-    radial-gradient(
-      circle at 50% 40%,
-      rgba(214,166,83,0.28),
-      transparent 55%
+    linear-gradient(
+      180deg,
+      rgba(23,59,43,0.10),
+      rgba(23,59,43,0.45)
     ),
     linear-gradient(
       145deg,
-      #F5E6C9,
-      #E8C99A
+      #e9a94e,
+      #b95f3d 48%,
+      #315c43
     );
+
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 25px 18px;
+  text-align: center;
+  gap: 18px;
 }
 
-#inicio h1 {
-  font-size: clamp(3rem, 12vw, 5rem);
-  letter-spacing: 5px;
-  color: var(--verde);
-  margin-bottom: 15px;
+.emblema {
+  width: min(94vw, 550px);
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
 }
 
-#inicio p {
-  font-size: 1.1rem;
-  line-height: 1.6;
-  color: var(--cacao);
+#pantalla-bienvenida h2 {
+  color: #fff2d9;
+  font-size: clamp(25px, 7vw, 36px);
+  text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  letter-spacing: 1px;
 }
 
-#inicio p:last-child {
-  margin-top: 18px;
-  color: var(--terracota);
+#btn-comenzar {
+  border: 2px solid var(--dorado);
+  border-radius: 40px;
+  padding: 17px 30px;
+  background: var(--verde);
+  color: var(--crema);
+  font-size: 14px;
   font-weight: bold;
-  letter-spacing: 3px;
-  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  transition: transform 0.2s ease;
 }
 
-/* Adaptación a celulares */
+#btn-comenzar:active {
+  transform: scale(0.96);
+}
 
-@media (max-width: 600px) {
-  #inicio {
-    padding: 24px;
+/* =====================================
+   3. PANTALLA PRINCIPAL
+===================================== */
+
+#pantalla-inicio {
+  background: var(--crema);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px;
+}
+
+#pantalla-inicio h1 {
+  color: var(--verde);
+  font-size: clamp(32px, 8vw, 48px);
+}
+
+#pantalla-inicio p {
+  margin-top: 12px;
+  color: var(--terracota);
+  font-style: italic;
+  font-size: 18px;
+}
+
+/* =====================================
+   ADAPTACIÓN A PANTALLAS PEQUEÑAS
+===================================== */
+
+@media (max-width: 480px) {
+  #pantalla-bienvenida {
+    padding: 18px 12px;
   }
 
-  #inicio h1 {
-    letter-spacing: 3px;
+  .emblema {
+    width: 100%;
   }
 }
