@@ -68,3 +68,59 @@ botonExplorar.addEventListener("click", () => {
   }, 1600);
 
 });
+// =====================================
+// CATEGORÍAS DE BONLUGAR
+// =====================================
+
+const botonVerMas = document.getElementById("ver-mas-categorias");
+const contenedorCategorias = document.getElementById("categorias-inicio");
+
+const categoriasAdicionales = [
+  "Celulares / Técnico",
+  "Remates",
+  "Papelería",
+  "Bancos",
+  "Supermercados",
+  "Farmacias",
+  "Mecánicos",
+  "Heladerías",
+  "Moda y accesorios"
+];
+
+let categoriasExpandidas = false;
+
+botonVerMas.addEventListener("click", () => {
+
+  if (!categoriasExpandidas) {
+
+    categoriasAdicionales.forEach(nombre => {
+      const boton = document.createElement("button");
+
+      boton.classList.add("categoria");
+      boton.textContent = nombre;
+      boton.dataset.categoria = nombre;
+
+      contenedorCategorias.appendChild(boton);
+    });
+
+    botonVerMas.textContent = "Ver menos ↑";
+    categoriasExpandidas = true;
+
+  } else {
+
+    const categorias = contenedorCategorias.querySelectorAll(
+      ".categoria"
+    );
+
+    categorias.forEach((categoria, indice) => {
+      if (indice >= 4) {
+        categoria.remove();
+      }
+    });
+
+    botonVerMas.textContent = "Ver más →";
+    categoriasExpandidas = false;
+
+  }
+
+});
