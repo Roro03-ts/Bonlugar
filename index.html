@@ -48,14 +48,75 @@
 
 </section>
 
-    <!-- PANTALLA PRINCIPAL -->
-    <section id="pantalla-inicio" class="pantalla">
-      <h1>Descubre Granada</h1>
-      <p>Su gente, su cultura, sus encantos...</p>
-    </section>
+   <!-- PANTALLA PRINCIPAL -->
+<section id="pantalla-inicio" class="pantalla">
+
+  <div class="inicio-contenedor">
+
+    <img
+      src="assets/Inicio-bonlugar.png"
+      alt="Fondo de BONLUGAR"
+      class="fondo-inicio"
+    >
+
+    <div class="contenido-inicio">
+
+      <h1>¿Qué estás buscando?</h1>
+
+      <div class="buscador-inicio">
+        <span>⌕</span>
+        <input
+          type="search"
+          placeholder="Buscar lugares, servicios..."
+          id="busqueda-principal"
+        >
+      </div>
+
+      <div class="titulo-categorias">
+        <h2>Explora por categorías</h2>
+        <button id="ver-mas-categorias">Ver más →</button>
+      </div>
+
+      <div class="categorias-inicio" id="categorias-inicio">
+
+        <button class="categoria" data-categoria="Restaurantes">Restaurantes</button>
+        <button class="categoria" data-categoria="Cafés">Cafés</button>
+        <button class="categoria" data-categoria="Hoteles">Hoteles</button>
+        <button class="categoria" data-categoria="Turismo">Turismo</button>
+
+      </div>
+
+    </div>
+
+    <nav class="barra-inferior">
+
+      <button class="nav-item activo">
+        <span>⌂</span>
+        Inicio
+      </button>
+
+      <button class="nav-item">
+        <span>⌖</span>
+        Mapa
+      </button>
+
+      <button class="nav-item">
+        <span>♡</span>
+        Favoritos
+      </button>
+
+      <button class="nav-item">
+        <span>▦</span>
+        Eventos
+      </button>
+
+      <button class="nav-item">
+        <span>♙</span>
+        Perfil
+      </button>
+
+    </nav>
 
   </div>
 
-  <script src="app.js"></script>
-</body>
-</html>
+</section>
