@@ -196,3 +196,41 @@ body {
   font-style: italic;
   font-size: 18px;
 }
+
+/* SOMBREROS LLANEROS VOLADORES */
+
+.sombrero-volador {
+  position: absolute;
+  font-size: 30px;
+  display: block;
+  pointer-events: none;
+  animation: vueloSombrero 1.4s ease-out forwards;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.25));
+}
+
+@keyframes vueloSombrero {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.3) rotate(0deg);
+  }
+
+  15% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.2) rotate(30deg);
+  }
+
+  65% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform:
+      translate(
+        calc(-50% + var(--direccion-x)),
+        calc(-50% + var(--direccion-y))
+      )
+      scale(0.7)
+      rotate(360deg);
+  }
+}
