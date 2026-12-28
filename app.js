@@ -4,123 +4,141 @@
    Navegación y bienvenida animada
 ===================================== */
 
-const pantallas = {
-  carga: document.getElementById("pantalla-carga"),
-  bienvenida: document.getElementById("pantalla-bienvenida"),
-  inicio: document.getElementById("pantalla-inicio")
-};
-
-function mostrarPantalla(nombre) {
-  Object.values(pantallas).forEach(pantalla => {
-    pantalla.classList.remove("activa");
-  });
-
-  pantallas[nombre].classList.add("activa");
-}
-
-// CARGA INICIAL
 document.addEventListener("DOMContentLoaded", () => {
+
+  // PANTALLAS
+  const pantallas = {
+    carga: document.getElementById("pantalla-carga"),
+    bienvenida: document.getElementById("pantalla-bienvenida"),
+    inicio: document.getElementById("pantalla-inicio")
+  };
+
+  // CAMBIAR DE PANTALLA
+  function mostrarPantalla(nombre) {
+    Object.values(pantallas).forEach(pantalla => {
+      if (pantalla) {
+        pantalla.classList.remove("activa");
+      }
+    });
+
+    if (pantallas[nombre]) {
+      pantallas[nombre].classList.add("activa");
+    }
+  }
+
+  // INICIO DE LA APLICACIÓN
   mostrarPantalla("carga");
 
   setTimeout(() => {
     mostrarPantalla("bienvenida");
   }, 2500);
-});
 
-// ANIMACIÓN DE SOMBREROS LLANEROS
-const botonExplorar = document.getElementById("boton-explorar");
-const efectosSombreros = document.getElementById("efectos-sombreros");
 
-botonExplorar.addEventListener("click", () => {
+  // =====================================
+  // ANIMACIÓN DE SOMBREROS LLANEROS
+  // =====================================
 
-  botonExplorar.disabled = true;
+  const botonExplorar = document.getElementById("boton-explorar");
+  const efectosSombreros = document.getElementById("efectos-sombreros");
 
-  for (let i = 0; i < 8; i++) {
+  if (botonExplorar && efectosSombreros) {
 
-    const elemento = document.createElement("img");
+    botonExplorar.addEventListener("click", () => {
 
-    elemento.src = "assets/sombrero-llanero.png";
-    elemento.alt = "";
-    elemento.classList.add("sombrero-volador");
+      botonExplorar.disabled = true;
 
-    elemento.style.left = "50%";
-    elemento.style.top = "85%";
+      for (let i = 0; i < 8; i++) {
 
-    const angulo = (i * Math.PI) / 4;
+        const elemento = document.createElement("img");
 
-    elemento.style.setProperty(
-      "--direccion-x",
-      `${Math.cos(angulo) * 220}px`
-    );
+        elemento.src = "assets/sombrero-llanero.png";
+        elemento.alt = "";
+        elemento.classList.add("sombrero-volador");
 
-    elemento.style.setProperty(
-      "--direccion-y",
-      `${Math.sin(angulo) * 180 - 100}px`
-    );
+        elemento.style.left = "50%";
+        elemento.style.top = "85%";
 
-    elemento.style.animationDelay = `${i * 0.07}s`;
+        const angulo = (i * Math.PI) / 4;
 
-    efectosSombreros.appendChild(elemento);
+        elemento.style.setProperty(
+          "--direccion-x",
+          `${Math.cos(angulo) * 220}px`
+        );
+
+        elemento.style.setProperty(
+          "--direccion-y",
+          `${Math.sin(angulo) * 180 - 100}px`
+        );
+
+        elemento.style.animationDelay = `${i * 0.07}s`;
+
+        efectosSombreros.appendChild(elemento);
+      }
+
+      setTimeout(() => {
+        mostrarPantalla("inicio");
+      }, 1600);
+
+    });
   }
 
-  setTimeout(() => {
-    mostrarPantalla("inicio");
-  }, 1600);
 
-});
-// =====================================
-// CATEGORÍAS DE BONLUGAR
-// =====================================
+  // =====================================
+  // CATEGORÍAS DE BONLUGAR
+  // =====================================
 
-const botonVerMas = document.getElementById("ver-mas-categorias");
-const contenedorCategorias = document.getElementById("categorias-inicio");
+  const botonVerMas = document.getElementById("ver-mas-categorias");
+  const contenedorCategorias = document.getElementById("categorias-inicio");
 
-const categoriasAdicionales = [
-  "Celulares / Técnico",
-  "Remates",
-  "Papelería",
-  "Bancos",
-  "Supermercados",
-  "Farmacias",
-  "Mecánicos",
-  "Heladerías",
-  "Moda y accesorios"
-];
+  const categoriasAdicionales = [
+    "Celulares / Técnico",
+    "Remates",
+    "Papelería",
+    "Bancos",
+    "Supermercados",
+    "Farmacias",
+    "Mecánicos",
+    "Heladerías",
+    "Moda y accesorios"
+  ];
 
-let categoriasExpandidas = false;
+  let categoriasExpandidas = false;
 
-botonVerMas.addEventListener("click", () => {
+  if (botonVerMas && contenedorCategorias) {
 
-  if (!categoriasExpandidas) {
+    botonVerMas.addEventListener("click", () => {
 
-    categoriasAdicionales.forEach(nombre => {
-      const boton = document.createElement("button");
+      if (!categoriasExpandidas) {
 
-      boton.classList.add("categoria");
-      boton.textContent = nombre;
-      boton.dataset.categoria = nombre;
+        categoriasAdicionales.forEach(nombre => {
+          const boton = document.createElement("button");
 
-      contenedorCategorias.appendChild(boton);
-    });
+          boton.classList.add("categoria");
+          boton.textContent = nombre;
+          boton.dataset.categoria = nombre;
 
-    botonVerMas.textContent = "Ver menos ↑";
-    categoriasExpandidas = true;
+          contenedorCategorias.appendChild(boton);
+        });
 
-  } else {
+        botonVerMas.textContent = "Ver menos ↑";
+        categoriasExpandidas = true;
 
-    const categorias = contenedorCategorias.querySelectorAll(
-      ".categoria"
-    );
+      } else {
 
-    categorias.forEach((categoria, indice) => {
-      if (indice >= 4) {
-        categoria.remove();
+        const categorias = contenedorCategorias.querySelectorAll(".categoria");
+
+        categorias.forEach((categoria, indice) => {
+          if (indice >= 4) {
+            categoria.remove();
+          }
+        });
+
+        botonVerMas.textContent = "Ver más →";
+        categoriasExpandidas = false;
+
       }
+
     });
-
-    botonVerMas.textContent = "Ver más →";
-    categoriasExpandidas = false;
-
   }
 
 });
