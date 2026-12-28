@@ -31,7 +31,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 });
 
-// Botón para comenzar
-document.getElementById("btn-comenzar").addEventListener("click", () => {
+// Al tocar la imagen de bienvenida
+document.getElementById("imagen-bienvenida").addEventListener("click", () => {
   mostrarPantalla("inicio");
 });
