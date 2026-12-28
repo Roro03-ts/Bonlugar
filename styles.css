@@ -80,6 +80,71 @@ body {
   overflow: hidden;
 }
 
+
+/* CONTENEDOR DE BIENVENIDA */
+
+.bienvenida-contenedor {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.bienvenida-contenedor .imagen-bienvenida {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* ZONA INVISIBLE DEL BOTÓN */
+
+.boton-explorar {
+  position: absolute;
+  left: 50%;
+  bottom: 7%;
+  transform: translateX(-50%);
+  width: 62%;
+  height: 11%;
+  border: none;
+  border-radius: 50px;
+  background: transparent;
+  cursor: pointer;
+  z-index: 5;
+  animation: haloDorado 2s ease-in-out infinite;
+}
+
+/* RESPLANDOR DORADO */
+
+@keyframes haloDorado {
+  0%, 100% {
+    box-shadow:
+      0 0 5px 2px rgba(255, 207, 100, 0.45),
+      0 0 12px 4px rgba(255, 183, 60, 0.25);
+  }
+
+  50% {
+    box-shadow:
+      0 0 9px 4px rgba(255, 226, 145, 0.9),
+      0 0 20px 8px rgba(255, 183, 60, 0.65),
+      0 0 30px 12px rgba(255, 207, 100, 0.3);
+  }
+}
+
+/* CONTENEDOR DE SOMBREROS */
+
+#efectos-sombreros {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  overflow: hidden;
+}
+
 .imagen-bienvenida {
   display: block;
   width: 100%;
