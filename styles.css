@@ -288,10 +288,13 @@ body {
 /* CONTENIDO */
 
 .contenido-inicio {
-  position: relative;
+  position: absolute;
   z-index: 2;
+  top: 69%;
+  left: 0;
+  transform: translateY(-50%);
   width: 100%;
-  padding: 45px 22px 110px;
+  padding: 0 22px 85px;
 }
 
 .contenido-inicio h1 {
@@ -361,16 +364,34 @@ body {
 }
 
 .categoria {
-  min-height: 90px;
-  border: 1px solid rgba(96, 67, 49, 0.2);
+  min-height: 82px;
+  border: 1px solid #b58a42;
   border-radius: 17px;
-  background: rgba(255, 255, 255, 0.92);
-  color: var(--verde);
+  background: linear-gradient(
+    145deg,
+    #fff4ce 0%,
+    #e8c77e 42%,
+    #c99b4e 100%
+  );
+  color: #49351e;
   font-family: inherit;
   font-size: 16px;
   font-weight: bold;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+  box-shadow:
+    0 6px 0 #9b7135,
+    0 9px 15px rgba(55, 35, 12, .22),
+    inset 0 2px 4px rgba(255,255,255,.85);
+  text-shadow: 0 1px 1px rgba(255,255,255,.6);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.categoria:active {
+  transform: translateY(5px);
+  box-shadow:
+    0 1px 0 #9b7135,
+    0 3px 7px rgba(55, 35, 12, .18),
+    inset 0 2px 4px rgba(255,255,255,.7);
 }
 
 /* BARRA INFERIOR */
