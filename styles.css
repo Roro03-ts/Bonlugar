@@ -290,7 +290,7 @@ body {
 .contenido-inicio {
   position: absolute;
   z-index: 2;
-  top: 69%;
+  top: 79%;
   left: 0;
   transform: translateY(-50%);
   width: 100%;
